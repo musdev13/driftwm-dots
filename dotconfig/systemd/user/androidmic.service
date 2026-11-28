@@ -1,0 +1,13 @@
+[Unit]
+Description=AndroidMic Virtual Audio Devices
+After=pipewire-pulse.service
+Requires=pipewire-pulse.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/pactl load-module module-null-sink sink_name=androidmic_sink sink_properties=device.description=AndroidMic
+ExecStart=/usr/bin/pactl load-module module-remap-source master=androidmic_sink.monitor source_name=androidmic_input source_properties=device.description=AndroidMic
+
+[Install]
+WantedBy=default.target

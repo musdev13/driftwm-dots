@@ -10,3 +10,6 @@ init_functions
 init_aliases
 
 fetch
+
+# Created by `pipx` on 2026-11-07 16:25:50
+set PATH $PATH /home/idk/.local/bin
